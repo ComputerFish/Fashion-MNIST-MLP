@@ -30,16 +30,22 @@ The dataset is split into:
 The Multi-Layer Perceptron implemented in this project consists of:
 
 - **Input layer**: 784 neurons (28x28 flattened image)
-- **Hidden layer(s)**: Configurable number of neurons with activation functions
+- **Hidden layer(s)**: Configurable number of neurons with ReLU activation
 - **Output layer**: 10 neurons (one per class) with softmax activation
+
+The notebook tests three different architectures:
+- `[784, 8, 10]` - Single hidden layer with 8 neurons
+- `[784, 128, 10]` - Single hidden layer with 128 neurons
+- `[784, 256, 128, 10]` - Two hidden layers with 256 and 128 neurons
 
 ### Key Components
 
 - **Forward propagation**: Computing predictions through the network
 - **Backpropagation**: Computing gradients for weight updates
-- **Activation functions**: ReLU, sigmoid, or tanh for hidden layers
+- **Activation function**: ReLU for hidden layers, Softmax for output layer
 - **Loss function**: Cross-entropy loss for classification
-- **Optimizer**: Stochastic Gradient Descent (SGD) or variants
+- **Optimizers**: Gradient Descent (GD) and Stochastic Gradient Descent (SGD)
+- **Weight initialization**: He initialization for better convergence
 
 ## Installation
 
@@ -49,18 +55,52 @@ git clone https://github.com/ComputerFish/Fashion-MNIST-MLP.git
 cd Fashion-MNIST-MLP
 
 # Install dependencies
-pip install numpy matplotlib tensorflow  # TensorFlow includes Keras for loading Fashion-MNIST
+pip install numpy pandas matplotlib jupyter
 ```
+
+## Data Setup
+
+The implementation uses Fashion-MNIST dataset in CSV format. You need to download the dataset:
+
+1. Download the Fashion-MNIST CSV files:
+   - `fashion-mnist_train.csv` (60,000 training samples)
+   - `fashion-mnist_test.csv` (10,000 test samples)
+
+2. Create a `data/` directory in the project root and place the CSV files there:
+   ```bash
+   mkdir -p data
+   # Place fashion-mnist_train.csv and fashion-mnist_test.csv in the data/ directory
+   ```
+
+You can download the Fashion-MNIST CSV files from [Kaggle](https://www.kaggle.com/datasets/zalando-research/fashionmnist) or the [official repository](https://github.com/zalandoresearch/fashion-mnist).
 
 ## Usage
 
-```python
-# Load and preprocess the Fashion-MNIST dataset
-# Initialize the MLP with desired architecture
-# Train the model
-# Evaluate on test set
-# Visualize results
+Run the Jupyter notebook `MNIST-MLP-Github.ipynb` to train and evaluate the MLP models:
+
+```bash
+jupyter notebook MNIST-MLP-Github.ipynb
 ```
+
+The notebook includes:
+
+1. **Data Loading**: Loads Fashion-MNIST from CSV files with NumPy
+2. **Exploratory Data Analysis**: Visualizes sample images from the dataset
+3. **MLP Implementation**: Complete from-scratch implementation of:
+   - Softmax and ReLU activation functions
+   - Cross-entropy loss
+   - Forward and backward propagation
+   - MLP class with configurable architecture
+4. **Training**: Two optimization methods:
+   - Gradient Descent (GD) - uses full batch
+   - Stochastic Gradient Descent (SGD) - uses mini-batches
+5. **Hyperparameter Grid Search**: Tests combinations of:
+   - Architectures: `[784, 8, 10]`, `[784, 128, 10]`, `[784, 256, 128, 10]`
+   - Methods: GD, SGD
+   - Learning rates: 0.1, 0.05
+   - Epochs: 5, 12, 20
+6. **Evaluation**: Validation and test accuracy, with training curves
+7. **Results**: Summary table and visualization plots
 
 ## Learning Objectives
 
@@ -68,28 +108,36 @@ This project helps understand:
 
 - How neural networks process data through forward propagation
 - How backpropagation computes gradients for learning
-- The impact of hyperparameters (learning rate, batch size, epochs)
-- The role of activation functions in non-linear transformations
-- How to implement gradient descent optimization from scratch
-- Practical aspects of training neural networks
+- The impact of hyperparameters (learning rate, architecture, batch size, epochs)
+- The role of ReLU activation in non-linear transformations
+- The difference between Gradient Descent (GD) and Stochastic Gradient Descent (SGD)
+- How to implement neural network components from scratch using NumPy
+- Importance of proper weight initialization (He initialization)
+- How to evaluate and compare different model configurations
+- Practical aspects of training and validating neural networks
 
 ## Project Structure
 
 ```
 Fashion-MNIST-MLP/
-├── README.md           # Project documentation
-└── (code files to be added)
+├── README.md                    # Project documentation
+├── MNIST-MLP-Github.ipynb       # Jupyter notebook with complete implementation
+└── data/                        # Directory for Fashion-MNIST CSV files
+    ├── fashion-mnist_train.csv  # Training data (60,000 samples)
+    └── fashion-mnist_test.csv   # Test data (10,000 samples)
 ```
 
 ## Future Improvements
 
 - Add momentum or Adam optimizer
-- Implement dropout for regularization
-- Add batch normalization
-- Visualize decision boundaries
-- Compare with other architectures (CNN)
+- Implement additional activation functions (sigmoid, tanh, Leaky ReLU)
+- Add dropout for regularization
+- Implement batch normalization
 - Add learning rate scheduling
 - Implement early stopping
+- Visualize decision boundaries
+- Compare with other architectures (CNN)
+- Add support for loading data directly from Keras/TensorFlow datasets
 
 ## Resources
 
